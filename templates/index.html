@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAssist System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>MedAssist System</h1>
+    </header>
+
+    <div class="container">
+        <div class="center-box card">
+            <h2 class="card-title">Welcome to MedAssist</h2>
+            <p style="margin-bottom: 2rem; color: var(--text-light);">Please select your user type to continue.</p>
+            
+            <a href="{{ url_for('patient') }}" class="btn btn-primary btn-block" style="margin-bottom: 1rem;">
+                I am a Patient
+            </a>
+            
+            <a href="{{ url_for('admin') }}" class="btn btn-secondary btn-block">
+                Hospital Administrator
+            </a>
+        </div>
+    </div>
+</body>
+</html>

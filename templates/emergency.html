@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Evaluation - MedAssist</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>MedAssist System</h1>
+        <a href="{{ url_for('patient') }}">Back to Patient Services</a>
+    </header>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="card" style="border-top: 4px solid var(--danger-color);">
+            <h2 class="card-title" style="color: var(--danger-color); font-size: 1.5rem;">Emergency Triage Form</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">Please fill out the patient's current vitals to determine risk level and allocate resources instantly.</p>
+            
+            <form method="POST" action="{{ url_for('emergency') }}">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="name">Patient Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" class="form-control" required>
+                    </div>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem; font-size: 1.125rem;">Vital Signs</h3>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="heart_rate">Heart Rate (bpm)</label>
+                        <input type="number" id="heart_rate" name="heart_rate" class="form-control" required placeholder="e.g. 120">
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Pressure (mmHg)</label>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <input type="number" id="systolic_bp" name="systolic_bp" class="form-control" required placeholder="Sys (e.g. 140)">
+                            <span>/</span>
+                            <input type="number" id="diastolic_bp" name="diastolic_bp" class="form-control" required placeholder="Dia (e.g. 90)">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="severity">Perceived Severity Level</label>
+                    <select id="severity" name="severity" class="form-control" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="symptoms">Describe Symptoms</label>
+                    <textarea id="symptoms" name="symptoms" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-danger btn-block" style="font-size: 1.125rem; padding: 1rem;">Evaluate Risk & Allocate Room</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

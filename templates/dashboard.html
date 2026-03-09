@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MedAssist System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>MedAssist Admin</h1>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger" style="padding: 0.5rem 1rem;">Logout</a>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom: 2rem; font-size: 2rem;">Hospital Dashboard</h2>
+
+        {% if resources.surge_alerts %}
+        <div class="card" style="border-left: 4px solid var(--danger-color);">
+            <h3 class="card-title" style="color: var(--danger-color);">⚠️ Active Surge Alerts</h3>
+            {% for alert in resources.surge_alerts %}
+                <div class="alert alert-danger">{{ alert }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="grid-2">
+            <!-- Resource Allocation Section -->
+            <div class="card">
+                <h3 class="card-title">Live Resource Status</h3>
+                <div class="grid-2" style="gap: 1rem;">
+                    <div class="stat-card" style="border-top-color: #3B82F6;">
+                        <h3>ICU Beds</h3>
+                        <div class="value" id="icu-beds">{{ resources.icu_beds }}</div>
+                    </div>
+                    <div class="stat-card" style="border-top-color: #10B981;">
+                        <h3>Normal Beds</h3>
+                        <div class="value" id="normal-beds">{{ resources.normal_beds }}</div>
+                    </div>
+                    <div class="stat-card" style="border-top-color: #F59E0B;">
+                        <h3>Wheelchairs</h3>
+                        <div class="value">{{ resources.wheelchairs }}</div>
+                    </div>
+                    <div class="stat-card" style="border-top-color: #EF4444;">
+                        <h3>Emergency Rooms</h3>
+                        <div class="value">{{ resources.emergency_rooms }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demand Forecast Section -->
+            <div class="card">
+                <h3 class="card-title">ML Demand Forecast ({{ forecast.year }})</h3>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem;">Predicted requirements based on historical facility data (Linear Regression).</p>
+                
+                {% if forecast.error %}
+                    <div class="alert alert-danger">{{ forecast.error }}</div>
+                {% else %}
+                    <div class="grid-2" style="gap: 1rem;">
+                        <div class="stat-card" style="border-top-color: #8B5CF6;">
+                            <h3>Expected Patients</h3>
+                            <div class="value">{{ "{:,}".format(forecast.expected_patients) }}</div>
+                        </div>
+                        <div class="stat-card" style="border-top-color: #EC4899;">
+                            <h3>Expected Beds</h3>
+                            <div class="value">{{ "{:,}".format(forecast.expected_beds) }}</div>
+                        </div>
+                        <div class="stat-card" style="border-top-color: #6366F1;">
+                            <h3>Expected Wheelchairs</h3>
+                            <div class="value">{{ "{:,}".format(forecast.expected_wheelchairs) }}</div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

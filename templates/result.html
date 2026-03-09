@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triage Result - MedAssist</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>MedAssist System</h1>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </header>
+
+    <div class="container">
+        <div class="center-box card">
+            <h2 class="card-title" style="margin-bottom: 2rem;">Triage Results</h2>
+            
+            <div style="margin-bottom: 2rem;">
+                <h3 style="color: var(--text-light); font-size: 0.875rem; text-transform: uppercase;">Determined Risk Level</h3>
+                <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;">
+                    {% if risk == 'Critical' %}<span class="badge badge-critical" style="font-size: 1rem; padding: 0.5rem 1rem;">{{ risk }}</span>
+                    {% elif risk == 'High' %}<span class="badge badge-high" style="font-size: 1rem; padding: 0.5rem 1rem;">{{ risk }}</span>
+                    {% elif risk == 'Moderate' %}<span class="badge badge-moderate" style="font-size: 1rem; padding: 0.5rem 1rem;">{{ risk }}</span>
+                    {% else %}<span class="badge badge-low" style="font-size: 1rem; padding: 0.5rem 1rem;">{{ risk }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div style="text-align: left; background: var(--bg-light); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem; border-bottom: 1px solid #E5E7EB; padding-bottom: 0.5rem;">Resource Allocation</h3>
+                
+                <div style="margin-bottom: 0.75rem;">
+                    <strong>Allocated Room:</strong> <span style="float: right; font-weight: 600;">{{ allocated }}</span>
+                </div>
+                <div style="margin-bottom: 0.75rem;">
+                    <strong>Bed Number:</strong> <span style="float: right; font-family: monospace; font-size: 1.125rem; font-weight: 600;">{{ bed_number }}</span>
+                </div>
+                <div>
+                    <strong>Wheelchair Status:</strong> <span style="float: right;">{{ wheelchair }}</span>
+                </div>
+            </div>
+
+            <a href="{{ url_for('patient') }}" class="btn btn-primary btn-block">Return to Patient Portal</a>
+        </div>
+    </div>
+</body>
+</html>

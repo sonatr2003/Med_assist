@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Portal - MedAssist System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>MedAssist System</h1>
+        <a href="{{ url_for('index') }}">Back to Home</a>
+    </header>
+
+    <div class="container">
+        <h2 style="margin-bottom: 2rem; font-size: 2rem; font-weight: 700;">Patient Services</h2>
+        
+        <div class="grid-2">
+            <div class="card" style="text-align: center; padding: 3rem 2rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">💬</div>
+                <h3 class="card-title" style="font-size: 1.5rem;">Virtual Receptionist</h3>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Book appointments, get department information, or chat with our automated assistant.</p>
+                <a href="{{ url_for('appointment') }}" class="btn btn-primary">Start Chat</a>
+            </div>
+
+            <div class="card" style="text-align: center; padding: 3rem 2rem; border-top: 4px solid var(--danger-color);">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🚑</div>
+                <h3 class="card-title" style="font-size: 1.5rem;">Emergency Evaluation</h3>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Immediate triage and room allocation for severe conditions and emergencies.</p>
+                <a href="{{ url_for('emergency') }}" class="btn btn-danger">Go to Emergency</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
